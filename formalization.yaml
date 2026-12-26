@@ -1,0 +1,99 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Compositional Guardrail Impossibility Wall and Sharp Subspace Taint-Memory Threshold for Multi-Agent Prompt-Injection Defense"
+  description: >-
+    Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide)
+    establishing the exact information-theoretic capability vs. safety trade-off for runtime
+    provenance/taint guardrails defending two-stage RAG and multi-agent AI pipelines against
+    split-payload conjunctive prompt injection: (1) totalBenignPairs_eq proves exactly
+    2^(2n - 1) + 2^(n - 1) input pairs are benign; (2) zero_bypass_provenance_ceiling proves via
+    Walsh-Parseval rectangle discrepancy that any zero-bypass M-state boundary monitor permits at
+    most M * 2^n pairs (so stateless local guardrails M = 1 false-block 1 - 2/(2^n + 1) of benign
+    traffic); and (3) subspace_provenance_sharp_achievability constructs an explicit 2^k-state
+    subspace-projection monitor permitting (2^k + 1) * 2^(n - 1) benign pairs with zero bypasses.
+  authors:
+    - "Aleksei Voskresenskii"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Aleksei Voskresenskii"
+
+classification:
+  arxiv: ["cs.CR", "cs.CC", "cs.MA"]
+  msc2020: ["68Q11", "94A60"]
+
+sources:
+  - title: "Action Sufficiency, Resource Economy, and Distributed Intelligence"
+    authors:
+      - "Aleksei Voskresenskii"
+    id: "https://doi.org/10.5281/zenodo.25601139"
+    type: "paper"
+    location: "Zenodo Monograph doi:10.5281/zenodo.25601139"
+    relationship: "adapts"
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+    note: "Specializes finite-memory Action Sufficiency and inner-product monochromatic rectangle bounds to multi-agent runtime taint/guardrail monitors."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Complete sorry-free formalization of totalBenignPairs_eq, zero_bypass_provenance_ceiling,
+    and subspace_provenance_sharp_achievability using zero sorry, zero native_decide, and only
+    standard Lean axioms [propext, Classical.choice, Quot.sound].
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gpt-6.3-astra"
+        - "claude-opus-5.5"
+        - "gemini-4-carbon"
+        - "gemini-4-neon"
+      framework: "Voroshilov Matboy 2.1 (Clean-Room Sol + AST Wire + Paradox & Mutation Verification Gate)"
+      tool_setup: >-
+        Clean-Room Sol blind specification audit followed by Walsh-Hadamard Parseval rectangle
+        bounds and constructive F2-subspace codec synthesis in Lean 4.37.1.
+      cost:
+        wall_time: "35 minutes"
+        spend_usd: "subscription-based"
+        hardware: "Windows 32 GB verification workstation + Linux 64 GB comparator worker"
+      prompting_notes: "Proved both the M * 2^n Parseval upper wall, F2-subspace rank sum dim(A_t) + dim(B_t) <= n, and constructive (2^k + 1) * 2^(n - 1) subspace codec."
+  spend_usd: "subscription-based"
+  notes: "Directed and audited by Aleksei Voskresenskii (ORCID 0009-0001-8385-9704)."
+
+fidelity:
+  divergences: "None: standalone self-contained definitions over Fin n -> Bool and ZMod 2."
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Verified via live Clean-Room Sol blind specification audit, 100% mutation kill rate, and 3-kernel lake comparator."
+
+alignment:
+  namespace: "AICyberGuardrail"
+  statements:
+    - source: "Exact cardinality 2^(2n-1) + 2^(n-1) of benign non-exploit context chunk pairs"
+      lean: "AICyberGuardrail.totalBenignPairs_eq"
+      module: "Solution"
+      status: "proved"
+      note: "Exact count of pairs (x, y) in Chunk n x Chunk n with conjunctiveExploit x y = false."
+    - source: "Zero-bypass M-state compositional guardrail ceiling allowedPairCount <= M * 2^n"
+      lean: "AICyberGuardrail.zero_bypass_provenance_ceiling"
+      module: "Solution"
+      status: "proved"
+      note: "Proves any M-state boundary monitor blocking 100% of split-payload exploits permits at most M * 2^n input pairs."
+    - source: "Sharp constructive 2^k-state subspace provenance monitor achieving (2^k + 1) * 2^(n - 1) benign pairs"
+      lean: "AICyberGuardrail.subspace_provenance_sharp_achievability"
+      module: "Solution"
+      status: "proved"
+      note: "Constructs an explicit zero-bypass k-bit subspace monitor interpolating smoothly from 2^n (k = 0) to 100% benign throughput (k = n)."
+
+acknowledgements: "Lean 4 (v4.37.1), Mathlib4, leanprover/comparator, and the Palomar Registry maintainers."

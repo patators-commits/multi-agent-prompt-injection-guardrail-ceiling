@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "AICyberGuardrail.totalBenignPairs_eq",
+    "AICyberGuardrail.zero_bypass_provenance_ceiling",
+    "AICyberGuardrail.subspace_provenance_sharp_achievability"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

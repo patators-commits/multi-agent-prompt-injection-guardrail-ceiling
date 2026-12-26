@@ -1,0 +1,33 @@
+{
+  "title": "Compositional Guardrail Impossibility Wall and Sharp Subspace Taint-Memory Threshold for Multi-Agent Prompt-Injection Defense",
+  "upload_type": "software",
+  "description": "<p>Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide) proving the exact false-lockout ceiling M * 2^n for any M-state zero-bypass runtime guardrail against split-payload prompt injection across RAG / multi-agent AI boundaries, together with an explicit 2^k-state subspace provenance monitor achieving (2^k + 1) * 2^(n - 1) permitted benign pairs.</p>",
+  "creators": [
+    {
+      "name": "Voskresenskii, Aleksei",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0001-8385-9704"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "AI cybersecurity",
+    "prompt injection",
+    "multi-agent security",
+    "taint tracking",
+    "communication complexity"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25601139",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/patators-commits/multi-agent-prompt-injection-guardrail-ceiling",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}
