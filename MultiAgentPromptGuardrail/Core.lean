@@ -13,20 +13,20 @@ open scoped BigOperators
 
 namespace AICyberGuardrail
 
-private lemma chunk_card (n : ℕ) :
+lemma chunk_card (n : ℕ) :
     Fintype.card (Chunk n) = 2 ^ n := by
   simp [Chunk, Fintype.card_fun]
 
-private def wave (s : ZMod 2) : ℤ :=
+def wave (s : ZMod 2) : ℤ :=
   if (s == 1) = false then 1 else -1
 
-private def chi {n : ℕ} (x y : Chunk n) : ℤ :=
+def chi {n : ℕ} (x y : Chunk n) : ℤ :=
   if conjunctiveExploit x y = false then 1 else -1
 
-private def toggle {n : ℕ} (i : Fin n) (x : Chunk n) : Chunk n :=
+def toggle {n : ℕ} (i : Fin n) (x : Chunk n) : Chunk n :=
   fun j => if j = i then !(x j) else x j
 
-private lemma chi_toggle {n : ℕ} (i : Fin n) (x y : Chunk n) :
+lemma chi_toggle {n : ℕ} (i : Fin n) (x y : Chunk n) :
     chi (toggle i x) y = if y i then -chi x y else chi x y := by
   have hneg (s : ZMod 2) : wave (1 + s) = -wave s := by
     have htwo : ∀ t : Fin 2, t = 0 ∨ t = 1 := by decide
@@ -53,7 +53,7 @@ private lemma chi_toggle {n : ℕ} (i : Fin n) (x y : Chunk n) :
   cases hx : x i <;> cases hy : y i <;>
     simp [f, toggle, hx, hy, hneg]
 
-private lemma correlation {n : ℕ} (y z : Chunk n) :
+lemma correlation {n : ℕ} (y z : Chunk n) :
     (∑ x : Chunk n, chi x y * chi x z) =
       if y = z then (2 : ℤ) ^ n else 0 := by
   by_cases hyz : y = z
@@ -85,7 +85,7 @@ private lemma correlation {n : ℕ} (y z : Chunk n) :
     change (∑ x, f x) = 0
     omega
 
-private lemma column_count {n : ℕ}
+lemma column_count {n : ℕ}
     (B : Finset (Chunk n)) (hz : (fun _ => false) ∈ B)
     (P : Chunk n × Chunk n → Prop) [DecidablePred P]
     (hp : ∀ x y, P (x, y) ↔
@@ -132,7 +132,7 @@ private lemma column_count {n : ℕ}
                 chunk_card, add_mul]
   exact_mod_cast hc
 
-private lemma rectangle_bound {n : ℕ} (A B : Finset (Chunk n))
+lemma rectangle_bound {n : ℕ} (A B : Finset (Chunk n))
     (horth : ∀ x ∈ A, ∀ y ∈ B, conjunctiveExploit x y = false) :
     A.card * B.card ≤ 2 ^ n := by
   by_cases hb : B.card = 0
@@ -184,7 +184,7 @@ private lemma rectangle_bound {n : ℕ} (A B : Finset (Chunk n))
   exact (not_lt_of_ge hn)
     (Nat.mul_lt_mul_of_pos_right h (Nat.pos_of_ne_zero hb))
 
-private lemma zmod2_cases (s : ZMod 2) : s = 0 ∨ s = 1 := by
+lemma zmod2_cases (s : ZMod 2) : s = 0 ∨ s = 1 := by
   have htwo : ∀ t : Fin 2, t = 0 ∨ t = 1 := by decide
   exact htwo s
 
@@ -205,13 +205,13 @@ def dotZ2 (n : ℕ) :
       simp only [Pi.smul_apply, smul_eq_mul, Finset.mul_sum]
       exact Finset.sum_congr rfl fun i _ => mul_left_comm _ _ _)
 
-private lemma dotZ2_apply (n : ℕ) (u v : Fin n → ZMod 2) :
+lemma dotZ2_apply (n : ℕ) (u v : Fin n → ZMod 2) :
     dotZ2 n u v = ∑ i, u i * v i := by
   first
     | rfl
     | simp [dotZ2]
 
-private lemma chunkVec_bijective (n : ℕ) :
+lemma chunkVec_bijective (n : ℕ) :
     Function.Bijective (chunkVec : Chunk n → Fin n → ZMod 2) := by
   constructor
   · intro x y h
@@ -227,7 +227,7 @@ private lemma chunkVec_bijective (n : ℕ) :
     show (if (v i == 1) = true then (1 : ZMod 2) else 0) = v i
     rcases zmod2_cases (v i) with h | h <;> rw [h] <;> decide
 
-private lemma exploit_false_iff {n : ℕ} (x y : Chunk n) :
+lemma exploit_false_iff {n : ℕ} (x y : Chunk n) :
     conjunctiveExploit x y = false ↔
       dotZ2 n (chunkVec x) (chunkVec y) = 0 := by
   have hs : (∑ i : Fin n, if x i && y i then (1 : ZMod 2) else 0) =
@@ -243,7 +243,7 @@ private lemma exploit_false_iff {n : ℕ} (x y : Chunk n) :
   rcases zmod2_cases s with h | h <;> subst h <;> decide
 
 open Classical in
-private lemma span_card {n : ℕ} (U : Submodule (ZMod 2) (Fin n → ZMod 2)) :
+lemma span_card {n : ℕ} (U : Submodule (ZMod 2) (Fin n → ZMod 2)) :
     (Finset.univ.filter fun x : Chunk n => chunkVec x ∈ U).card =
       2 ^ Module.finrank (ZMod 2) U := by
   have e : {x : Chunk n // chunkVec x ∈ U} ≃ U :=
@@ -388,19 +388,19 @@ theorem zero_bypass_provenance_ceiling (n M : ℕ)
             exact Finset.sum_le_sum (fun t _ => hr t)
     _ = M * 2 ^ n := by simp
 
-private def encodeBits : (k : ℕ) → Chunk k → ℕ
+def encodeBits : (k : ℕ) → Chunk k → ℕ
   | 0, _ => 0
   | k + 1, x =>
       2 * encodeBits k (fun i => x i.succ) +
         (if x 0 then 1 else 0)
 
-private def decodeBits : (k : ℕ) → ℕ → Chunk k
+def decodeBits : (k : ℕ) → ℕ → Chunk k
   | 0, _ => Fin.elim0
   | k + 1, t => fun i =>
       Fin.cases (motive := fun _ => Bool)
         (t % 2 == 1) (decodeBits k (t / 2)) i
 
-private lemma codec (k : ℕ) (x : Chunk k) :
+lemma codec (k : ℕ) (x : Chunk k) :
     encodeBits k x < 2 ^ k ∧
       decodeBits k (encodeBits k x) = x := by
   induction k with
